@@ -1,0 +1,29 @@
+# ROS 2 构建产物
+/ros2/build/
+/ros2/install/
+/ros2/log/
+
+# 部署打包产物
+/dist/
+/ros2/third_party/cache/
+/ros2/third_party/libuvc_root/
+
+# 前端依赖与构建输出
+/ros2/src/vehicle_remote_monitor/frontend/node_modules/
+/ros2/src/vehicle_remote_monitor/frontend/dist/
+
+# Python
+*.pyc
+__pycache__/
+*.egg-info/
+
+# 原始训练权重（运行时使用 models/ 下的 ONNX）
+/*.pt
+
+# 论文与个人材料：仅本地保存，不进入 GitHub
+/LunWen/
+
+# 系统与编辑器
+.DS_Store
+.idea/
+.vscode/
