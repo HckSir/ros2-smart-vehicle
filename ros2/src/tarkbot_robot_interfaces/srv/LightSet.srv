@@ -1,0 +1,8 @@
+int8 rgb_m
+int8 rgb_s
+uint8 rgb_t
+uint8 rgb_r
+uint8 rgb_g
+uint8 rgb_b
+---
+string result
