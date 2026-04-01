@@ -1,0 +1,7 @@
+builtin_interfaces/Time stamp
+string source_module
+string mode
+string primary_label
+float32 primary_score
+string summary_text
+vehicle_perception_interfaces/PerceptionTarget[] targets
