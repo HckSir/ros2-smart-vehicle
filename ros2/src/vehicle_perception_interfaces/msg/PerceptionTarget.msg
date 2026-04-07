@@ -1,0 +1,7 @@
+string label
+float32 score
+float32 center_x
+float32 center_y
+float32 width
+float32 height
+string extra_info

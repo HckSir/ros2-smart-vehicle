@@ -1,0 +1,11 @@
+# 开发机（训练机）侧维护的统一类别表
+# 一行一个类别，开始标注后尽量不要修改顺序
+# 训练完成后，请同步复制到：
+# ros2/src/vehicle_perception_yolov8/models/labels.txt
+
+
+green
+red
+right
+stop
+speed5
