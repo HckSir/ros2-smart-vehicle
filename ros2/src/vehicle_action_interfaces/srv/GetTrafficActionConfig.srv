@@ -1,0 +1,4 @@
+---
+bool success
+string message
+vehicle_action_interfaces/TrafficActionConfig config

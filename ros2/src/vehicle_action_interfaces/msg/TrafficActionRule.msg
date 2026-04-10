@@ -1,0 +1,10 @@
+string id
+bool enabled
+string target_label
+string action_type
+float32 linear_x
+float32 angular_z
+float32 duration_seconds
+float32 hold_seconds
+float32 min_area_percent
+float32 max_area_percent
