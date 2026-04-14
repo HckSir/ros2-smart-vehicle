@@ -1,0 +1,9 @@
+builtin_interfaces/Time stamp
+bool enabled
+string action
+string label
+float32 score
+uint32 stable_count
+float32 linear_x
+float32 angular_z
+string reason

@@ -1,0 +1,6 @@
+float32 confidence_threshold
+uint32 stable_frames
+float32 perception_timeout_seconds
+float32 default_forward_speed
+float32 target_loss_grace_seconds
+vehicle_action_interfaces/TrafficActionRule[] rules
