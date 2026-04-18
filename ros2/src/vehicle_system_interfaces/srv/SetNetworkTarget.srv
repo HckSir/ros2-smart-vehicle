@@ -1,0 +1,7 @@
+string target_host
+bool use_auto
+---
+bool success
+string message
+string active_target_host
+bool auto_mode

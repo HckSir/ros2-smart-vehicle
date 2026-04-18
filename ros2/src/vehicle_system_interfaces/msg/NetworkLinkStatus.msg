@@ -1,0 +1,9 @@
+builtin_interfaces/Time stamp
+string interface_name
+string target_host
+bool reachable
+float32 rtt_ms
+float32 jitter_ms
+float32 packet_loss_percent
+float32 tx_kbps
+float32 rx_kbps
