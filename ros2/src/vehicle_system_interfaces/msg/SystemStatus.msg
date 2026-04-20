@@ -1,0 +1,10 @@
+builtin_interfaces/Time stamp
+float32 cpu_percent
+float32 memory_percent
+float32 disk_percent
+float32 temperature_c
+float32 wifi_signal_dbm
+float32 wifi_quality_percent
+uint32 uptime_seconds
+string hostname
+string ip_address
