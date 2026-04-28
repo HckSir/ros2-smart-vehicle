@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>vehicle_remote_monitor</name>
+  <version>0.1.0</version>
+  <description>小车远程监控网页与远程查看启动包。</description>
+  <maintainer email="hck@example.com">hck</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>astra_pro_bringup</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-aiohttp</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>rosbridge_server</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tarkbot_robot</exec_depend>
+  <exec_depend>vehicle_action_controller</exec_depend>
+  <exec_depend>vehicle_action_interfaces</exec_depend>
+  <exec_depend>vehicle_perception_demo</exec_depend>
+  <exec_depend>vehicle_perception_interfaces</exec_depend>
+  <exec_depend>vehicle_perception_yolov8</exec_depend>
+  <exec_depend>vehicle_system_interfaces</exec_depend>
+  <exec_depend>vehicle_system_monitor</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
