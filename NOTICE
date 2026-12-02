@@ -1,2 +1,8 @@
-nvidia_hck
-Copyright 2026 华灿宽
+nvidia_hck · ROS 2 智能小车
+Copyright (C) 2026 华灿宽
+
+This project is licensed under the GNU Affero General Public License,
+version 3 (AGPL-3.0). See LICENSE for the full text.
+
+Third-party components included in this repository retain their own
+licenses. See THIRD_PARTY_NOTICES.md for details.

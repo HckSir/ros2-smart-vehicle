@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>Tarkbot 底盘驱动的 ROS 2 迁移版。</description>
   <maintainer email="hck@example.com">hck</maintainer>
-  <license>Apache-2.0</license>
+  <license>AGPL-3.0-only</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

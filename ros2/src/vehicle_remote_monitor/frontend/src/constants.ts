@@ -1,6 +1,6 @@
 import type { ActionConfig, ActionType, MessageMeta, TopicHealth, TopicKey, TopicRateHistory } from "./types";
 
-export const MOCK_VERSION = "v1.0-华灿宽毕业设计版";
+export const MOCK_VERSION = "v1.0";
 export const BRIDGE_URL = `${window.location.protocol === "https:" ? "wss" : "ws"}://${window.location.hostname || "localhost"}:9090`;
 export const WEBRTC_BASE = `${window.location.protocol}//${window.location.hostname || "localhost"}:8080/webrtc`;
 export const DATASET_CAPTURE_ENDPOINT = `${window.location.protocol}//${window.location.hostname || "localhost"}:8080/dataset/capture/frame`;

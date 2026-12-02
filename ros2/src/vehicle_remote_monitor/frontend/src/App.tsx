@@ -347,7 +347,7 @@ function App() {
 
   // ─── Init events ───
   useEffect(() => {
-    appendEvent("info", "控制台已启动", "毕业设计单车云控演示模式已加载");
+    appendEvent("info", "控制台已启动", "单车云控演示模式已加载");
   }, [appendEvent]);
 
   useEffect(() => {

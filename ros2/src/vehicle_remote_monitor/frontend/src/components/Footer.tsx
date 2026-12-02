@@ -43,7 +43,7 @@ export function Footer({ system, latestLog, onShowLogs }: FooterProps) {
         ))}
         <div className="flex items-center h-full px-3 border-l border-[#2b303b] bg-[#181b21] text-slate-400 gap-3">
           <span>设备: {system.hostname}</span>
-          <a href="https://github.com/hck" target="_blank" rel="noreferrer" className="flex items-center justify-center bg-[#252a35] hover:bg-sky-500/20 text-slate-400 hover:text-sky-400 border border-[#373e4b] hover:border-sky-500/50 rounded-sm px-2 py-0.5 transition-colors gap-1.5" title="访问 GitHub 开源仓库">
+          <a href="https://github.com/HckSir" target="_blank" rel="noreferrer" className="flex items-center justify-center bg-[#252a35] hover:bg-sky-500/20 text-slate-400 hover:text-sky-400 border border-[#373e4b] hover:border-sky-500/50 rounded-sm px-2 py-0.5 transition-colors gap-1.5" title="访问 GitHub 开源仓库">
             <BookOpen size={11} className="text-[#10b981]" />
             <span className="font-bold text-[10px] tracking-widest text-[#10b981]">开源主页</span>
           </a>

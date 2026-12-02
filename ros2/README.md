@@ -2,11 +2,11 @@
 
 工作区根目录：
 
-- `/home/hck/nvidia_hck/ros2`
+- `~/nvidia_hck/ros2`
 
 包目录：
 
-- `/home/hck/nvidia_hck/ros2/src`
+- `~/nvidia_hck/ros2/src`
 
 这是当前小车使用的 ROS 2 工作区。
 
@@ -70,9 +70,9 @@
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/hck/nvidia_hck/ros2/env/vehicle_remote_network.bash
-source /home/hck/nvidia_hck/ros2/install/setup.bash
-source /home/hck/nvidia_hck/ros2/env/astra_local_deps.bash
+source ~/nvidia_hck/ros2/env/vehicle_remote_network.bash
+source ~/nvidia_hck/ros2/install/setup.bash
+source ~/nvidia_hck/ros2/env/astra_local_deps.bash
 ```
 
 启动相机与本地预览：
@@ -157,7 +157,7 @@ bash scripts/build_vehicle_monitor_frontend.sh
 开发机（训练机）进行数据集整理、训练与导出：
 
 ```bash
-cd /home/hck/nvidia_hck
+cd ~/nvidia_hck
 bash ros2/scripts/ensure_yolov8_python_deps.sh
 python3 model_training/stats_annotations.py
 python3 model_training/run_train_pipeline.py --sync-runtime
@@ -169,17 +169,17 @@ python3 model_training/run_train_pipeline.py --sync-runtime
 
 当前推荐标注目录：
 
-- `/home/hck/nvidia_hck/model_training/data/annotated/`
+- `~/nvidia_hck/model_training/data/annotated/`
 - 直接混放图片和同名 AnyLabeling `.json`
 - 缺失 `.json` 的图片会自动作为负样本纳入训练
 
 如果仍需走分步命令行流程：
 
 ```bash
-cd /home/hck/nvidia_hck
+cd ~/nvidia_hck
 python3 model_training/prepare_dataset.py
 python3 model_training/train_yolov8.py
-python3 model_training/export_onnx.py --weights /home/hck/nvidia_hck/model_training/data/runs/<run_name>/weights/best.pt
+python3 model_training/export_onnx.py --weights ~/nvidia_hck/model_training/data/runs/<run_name>/weights/best.pt
 ```
 
 说明：
@@ -193,7 +193,7 @@ python3 model_training/export_onnx.py --weights /home/hck/nvidia_hck/model_train
 完整开发机 / 部署机分工见：
 
 ```text
-/home/hck/nvidia_hck/model_training/README.md
+~/nvidia_hck/model_training/README.md
 ```
 
 ## 部署与脚本
@@ -201,14 +201,14 @@ python3 model_training/export_onnx.py --weights /home/hck/nvidia_hck/model_train
 - 清理旧环境：`bash scripts/cleanup_old_environment.sh`
 - 配置目标机：`bash scripts/configure_jetson_nano.sh`
 - 打包：`bash scripts/package_ros2_bundle.sh`
-- 独立一键部署脚本模板（开发机）：`/home/hck/nvidia_hck/deploy_nvidia_hck.sh`
+- 独立一键部署脚本模板（开发机）：`~/nvidia_hck/deploy_nvidia_hck.sh`
 - WebRTC 依赖修复：`bash scripts/ensure_webrtc_python_deps.sh`
 - 真实感知运行时依赖修复：`bash scripts/ensure_perception_runtime_deps.sh`
 - 网页前端构建：`bash scripts/build_vehicle_monitor_frontend.sh`
 - 相机快速启动：`bash scripts/run_astra.sh`
 - 远程监控快速启动：`bash scripts/run_remote_monitor.sh`
 - 安装开机自启：`bash scripts/install_autostart.sh`
-- 开发机一键训练：`python3 /home/hck/nvidia_hck/model_training/run_train_pipeline.py --sync-runtime`
+- 开发机一键训练：`python3 ~/nvidia_hck/model_training/run_train_pipeline.py --sync-runtime`
 
 开发机打包后默认会在 `dist/` 生成两个并列文件：
 
@@ -282,8 +282,8 @@ bash deploy_nvidia_hck.sh --skip-engine-build
 
 ## 统一感知模型放置
 
-- 正式 ONNX：`/home/hck/nvidia_hck/ros2/src/vehicle_perception_yolov8/models/unified_perception.onnx`
-- 类别表：`/home/hck/nvidia_hck/ros2/src/vehicle_perception_yolov8/models/labels.txt`
+- 正式 ONNX：`~/nvidia_hck/ros2/src/vehicle_perception_yolov8/models/unified_perception.onnx`
+- 类别表：`~/nvidia_hck/ros2/src/vehicle_perception_yolov8/models/labels.txt`
 - Jetson engine 缓存：`~/.cache/nvidia_hck/tensorrt/unified_perception.engine`
 
 首次在 Jetson 上启动真实感知时，会尝试用 `trtexec` 从 ONNX 生成 engine。
@@ -292,13 +292,13 @@ Jetson 侧真实推理直接使用 TensorRT Runtime，不再依赖 PyTorch / Ult
 
 ## 数据采集与训练目录
 
-- 开发机训练脚本目录：`/home/hck/nvidia_hck/model_training`
-- 开发机训练数据目录：`/home/hck/nvidia_hck/model_training/data/`
-- 开发机原始 session 归档：`/home/hck/nvidia_hck/model_training/data/raw/`
-- 开发机标注整理目录：`/home/hck/nvidia_hck/model_training/data/labeling/`
-- 开发机数据集目录：`/home/hck/nvidia_hck/model_training/data/dataset/`
-- 开发机导出目录：`/home/hck/nvidia_hck/model_training/data/exports/`
-- 开发机训练结果目录：`/home/hck/nvidia_hck/model_training/data/runs/`
+- 开发机训练脚本目录：`~/nvidia_hck/model_training`
+- 开发机训练数据目录：`~/nvidia_hck/model_training/data/`
+- 开发机原始 session 归档：`~/nvidia_hck/model_training/data/raw/`
+- 开发机标注整理目录：`~/nvidia_hck/model_training/data/labeling/`
+- 开发机数据集目录：`~/nvidia_hck/model_training/data/dataset/`
+- 开发机导出目录：`~/nvidia_hck/model_training/data/exports/`
+- 开发机训练结果目录：`~/nvidia_hck/model_training/data/runs/`
 - 部署机截图会话目录：`~/nvidia_hck_data/perception_v1/sessions/<session_id>/images/`
 - 部署机截图元数据：`~/nvidia_hck_data/perception_v1/sessions/<session_id>/captures.jsonl`
 

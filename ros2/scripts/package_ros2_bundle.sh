@@ -109,7 +109,7 @@ should_skip_path() {
 generate_files_manifest() {
   (
     cd "${PROJECT_ROOT}"
-    find README.md AI_HANDOFF.md ros2 -type f | sort | while IFS= read -r rel_path; do
+    find README.md LICENSE NOTICE THIRD_PARTY_NOTICES.md ros2 -type f | sort | while IFS= read -r rel_path; do
       if should_skip_path "${rel_path}"; then
         continue
       fi
@@ -158,7 +158,9 @@ stage_workspace_files() {
     --exclude='ros2/.deploy' \
     -cf - \
     README.md \
-    AI_HANDOFF.md \
+    LICENSE \
+    NOTICE \
+    THIRD_PARTY_NOTICES.md \
     ros2 \
   | tar -C "${STAGING_BUNDLE_ROOT}" -xf -
 }

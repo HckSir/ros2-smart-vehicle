@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+
+data/raw/
+data/labeling/
+data/dataset/
+data/runs/
+data/exports/

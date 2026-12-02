@@ -18,12 +18,18 @@ __pycache__/
 *.egg-info/
 
 # 原始训练权重（运行时使用 models/ 下的 ONNX）
-/*.pt
+*.pt
 
 # 论文与个人材料：仅本地保存，不进入 GitHub
 /LunWen/
 /*.pdf
 /*.docx
+
+# 公开仓库不包含的内部材料与生成文件
+/.codex
+/设计云控平台/
+/ros2/.deploy/
+/model_training/data/
 
 # 系统与编辑器
 .DS_Store

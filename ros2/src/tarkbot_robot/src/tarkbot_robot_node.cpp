@@ -155,8 +155,8 @@ bool TarkbotRobotNode::openSerialPort()
       if (serial_port_name_ == "/dev/tarkbot_base") {
         RCLCPP_ERROR(
           get_logger(),
-          "未找到 /dev/tarkbot_base。请先安装底盘 udev 规则："
-          " bash /home/hck/nvidia_hck/ros2/src/tarkbot_robot/scripts/install_udev.sh");
+          "未找到 /dev/tarkbot_base。请先在工作区根目录执行："
+          " bash ros2/src/tarkbot_robot/scripts/install_udev.sh");
         RCLCPP_ERROR(
           get_logger(),
           "也可以临时指定实际串口，例如：ros2 launch tarkbot_robot robot.launch.py "

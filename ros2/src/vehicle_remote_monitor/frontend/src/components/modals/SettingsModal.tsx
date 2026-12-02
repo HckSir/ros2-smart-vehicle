@@ -245,7 +245,7 @@ export function SettingsModal({
               <span>当前链路目标主机</span>
               <span className="text-sky-400 font-mono">{network.targetHost}</span>
             </div>
-            <input type="text" placeholder="输入 IP，例如 192.168.31.x" value={networkTargetDraft} onChange={(e) => onSetNetworkTargetDraft(e.target.value)} className="w-full bg-[#1e222b] border border-[#2b303b] rounded-sm p-2 outline-none text-[11px] text-slate-200" />
+            <input type="text" placeholder="输入 IP，例如 192.168.1.100" value={networkTargetDraft} onChange={(e) => onSetNetworkTargetDraft(e.target.value)} className="w-full bg-[#1e222b] border border-[#2b303b] rounded-sm p-2 outline-none text-[11px] text-slate-200" />
             <div className="flex gap-2">
               <button onClick={onApplyNetworkTarget} className="flex-1 py-1.5 bg-[#252a35] hover:bg-sky-500/20 text-sky-400 border border-[#373e4b] hover:border-sky-500/50 rounded-sm font-bold text-[11px] transition-colors">应用目标</button>
               <button onClick={onSwitchNetworkTargetAuto} className="flex-1 py-1.5 bg-[#252a35] hover:bg-[#2b303b] text-slate-300 border border-[#373e4b] rounded-sm font-bold text-[11px] transition-colors">自动识别</button>

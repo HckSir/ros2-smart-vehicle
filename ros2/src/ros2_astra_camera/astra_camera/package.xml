@@ -5,7 +5,7 @@
   <version>1.1.0</version>
   <description>TODO: Package description</description>
   <maintainer email="jian.dong@pobox.com">Joe Dong</maintainer>
-  <license>TODO: License declaration</license>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

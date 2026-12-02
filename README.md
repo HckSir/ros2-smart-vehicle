@@ -1,4 +1,4 @@
-# nvidia_hck · ROS 2 智能小车
+# ROS 2 智能小车 · 交通识别与远程监控
 
 面向低速实验场景的 ROS 2 智能小车平台：Orbbec Astra Pro 深度相机、YOLOv8 五类交通目标感知、TensorRT 边缘部署、规则化动作控制，以及 WebRTC 远程网页监控。
 
@@ -7,7 +7,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10-3776AB?logo=python)
 ![YOLOv8](https://img.shields.io/badge/YOLOv8-nano-00FFFF)
 ![TensorRT](https://img.shields.io/badge/TensorRT-Jetson-76B900?logo=nvidia)
-![License](https://img.shields.io/badge/License-Apache_2.0-blue)
+![License](https://img.shields.io/badge/License-AGPL_3.0-blue)
 
 ## 项目展示
 
@@ -149,6 +149,8 @@ ros2 launch vehicle_remote_monitor vehicle_remote_monitor.launch.py \
 
 *数据闭环：网页端采集 → AnyLabeling 标注 → YOLOv8n 训练评估 → ONNX / TensorRT 部署。*
 
+训练、数据集切分与 ONNX 导出脚本在 [`model_training/`](model_training/README.md)；数据、权重与训练产物不随仓库发布。
+
 | 项目 | 数值 |
 |---|---:|
 | 训练 / 验证 / 测试 | 302 / 38 / 44 |
@@ -201,13 +203,15 @@ nvidia_hck/
 │   │   ├── vehicle_system_monitor/       # 系统与网络监控
 │   │   └── vehicle_remote_monitor/       # WebRTC 远程监控
 │   ├── scripts/                          # 构建、打包、部署脚本
-│   ├── env/                              # 环境变量脚本
-│   └── .deploy/                          # 部署清单
+│   └── env/                              # 环境变量脚本
+├── model_training/                       # 数据集切分、训练、评估与 ONNX 导出
 ├── docs/images/                          # README 图片
 ├── DEPLOY_GUIDE.md                       # 目标机部署说明
+├── THIRD_PARTY_NOTICES.md                # 第三方组件许可说明
 ├── deploy_nvidia_hck.sh                  # 一键部署脚本
-├── AI_HANDOFF.md                         # 项目交接说明
-└── WEB_MONITOR_TASKS.md                  # 远程监控任务说明
+├── NOTICE
+├── LICENSE
+└── README.md
 ```
 
 </details>
@@ -216,8 +220,8 @@ nvidia_hck/
 
 - [ROS 2 工作区与包说明](ros2/README.md)
 - [Jetson 目标机部署与验证](DEPLOY_GUIDE.md)
-- [项目交接说明](AI_HANDOFF.md)
-- [远程监控任务拆分](WEB_MONITOR_TASKS.md)
+- [模型训练、评估与 ONNX 导出](model_training/README.md)
+- [第三方组件许可说明](THIRD_PARTY_NOTICES.md)
 
 ## 局限与后续
 
@@ -228,8 +232,8 @@ nvidia_hck/
 
 ## 说明
 
-本项目为独立完成的毕业设计，覆盖硬件接入、ROS 2 软件架构、模型训练与部署、控制逻辑、Web 前端与目标机部署全链路。
+本项目为个人独立完成的作品，覆盖硬件接入、ROS 2 软件架构、模型训练与部署、控制逻辑、Web 前端与目标机部署全链路。
 
 ## License
 
-[Apache-2.0](LICENSE)
+Original code is licensed under [AGPL-3.0](LICENSE). Vendored third-party components retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

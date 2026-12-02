@@ -4,7 +4,7 @@
   <version>0.1.0</version>
   <description>小车远程监控网页与远程查看启动包。</description>
   <maintainer email="hck@example.com">hck</maintainer>
-  <license>Apache-2.0</license>
+  <license>AGPL-3.0-only</license>
 
   <buildtool_depend>ament_python</buildtool_depend>
 

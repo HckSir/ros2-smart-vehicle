@@ -10,14 +10,14 @@
 ## 开发机打包
 
 ```bash
-cd /home/hck/nvidia_hck/ros2
+cd ~/nvidia_hck/ros2
 bash scripts/package_ros2_bundle.sh
 ```
 
 打包输出目录：
 
 ```bash
-/home/hck/nvidia_hck/dist
+~/nvidia_hck/dist
 ```
 
 打包后会得到：
@@ -38,11 +38,11 @@ bash scripts/package_ros2_bundle.sh
 - 如目标机缺少真实感知运行时依赖，可执行：`bash ros2/scripts/ensure_perception_runtime_deps.sh`
 - 标注、切分、训练、导出均在开发机（训练机）执行，不在目标机执行
 - 开发机推荐使用 `AnyLabeling` 做离线标注
-- 当前推荐标注池目录：`/home/hck/nvidia_hck/model_training/data/annotated/`（图片和同名 AnyLabeling `.json` 直接混放）
+- 当前推荐标注池目录：`~/nvidia_hck/model_training/data/annotated/`（图片和同名 AnyLabeling `.json` 直接混放）
 - 缺失 `.json` 的图片会自动作为负样本纳入训练
 - 扁平标注池默认按 `15s` 采集时间窗切分，避免相邻帧同时落入 `train/val/test`
-- 开发机标注统计：`python3 /home/hck/nvidia_hck/model_training/stats_annotations.py`
-- 开发机一键训练入口：`python3 /home/hck/nvidia_hck/model_training/run_train_pipeline.py --sync-runtime`
+- 开发机标注统计：`python3 ~/nvidia_hck/model_training/stats_annotations.py`
+- 开发机一键训练入口：`python3 ~/nvidia_hck/model_training/run_train_pipeline.py --sync-runtime`
 - 一键训练默认参数：`epochs=120`、`imgsz=800`、`batch=12`、`patience=40`
 - 一键训练完成后会自动输出 `val/test` 两套评估摘要
 - 当前真实感知运行时默认输入尺寸也统一为 `800`
@@ -268,13 +268,13 @@ curl -o <session_id>.zip http://<robot-ip>:8080/dataset/sessions/<session_id>/ex
 开发机（训练机）后续步骤不在本部署文档内展开，统一参考：
 
 ```text
-/home/hck/nvidia_hck/model_training/README.md
+~/nvidia_hck/model_training/README.md
 ```
 
 开发机训练完成后，建议按这个顺序操作：
 
-1. 在开发机执行 `python3 /home/hck/nvidia_hck/model_training/run_train_pipeline.py --sync-runtime`
-2. 回到 `/home/hck/nvidia_hck/ros2` 执行 `bash scripts/package_ros2_bundle.sh`
+1. 在开发机执行 `python3 ~/nvidia_hck/model_training/run_train_pipeline.py --sync-runtime`
+2. 回到 `~/nvidia_hck/ros2` 执行 `bash scripts/package_ros2_bundle.sh`
 3. 把新的 `nvidia_hck_ros2_bundle.tar.gz` 与 `deploy_nvidia_hck.sh` 重新传到小车端
 4. 在小车端重新执行 `bash deploy_nvidia_hck.sh --mode clean`
 
