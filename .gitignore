@@ -22,6 +22,8 @@ __pycache__/
 
 # 论文与个人材料：仅本地保存，不进入 GitHub
 /LunWen/
+/*.pdf
+/*.docx
 
 # 系统与编辑器
 .DS_Store

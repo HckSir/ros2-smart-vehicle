@@ -11,11 +11,17 @@
 
 ## 项目展示
 
-| 实车测试场景 | 绿灯检测 | 限速标志检测 |
-|:---:|:---:|:---:|
-| <img src="docs/images/test-track.png" width="420"> | <img src="docs/images/detect-green.png" width="170"> | <img src="docs/images/detect-speed5.png" width="170"> |
+| 实车平台 | 远程监控网页端 |
+|:---:|:---:|
+| <img src="docs/images/assembly.jpg" width="390"> | <img src="docs/images/web-ui.jpg" width="470"> |
 
-> 检测图为真实采集帧经 `unified_perception.onnx` 推理后的输出，非示意图。
+*左：Jetson Orin Nano + Astra 相机 + Tarkbot 麦轮底盘；右：浏览器端实机界面，含实时视频、检测叠框、深度图、底盘状态与人工/自动切换。*
+
+**五类交通目标识别效果（实测）**
+
+<img src="docs/images/detection.jpg" width="100%">
+
+*绿灯 0.92、红灯 0.91、右转 0.87、停止 0.93、限速 0.88。*
 
 ## 核心指标
 
@@ -34,7 +40,7 @@
 
 ## 系统架构
 
-<img src="docs/images/architecture.png" width="100%">
+<img src="docs/images/architecture.jpg" width="100%">
 
 系统按四层拆分：
 
@@ -45,7 +51,7 @@
 
 数据流上，感知结果以 `/perception/summary` 发布，动作控制器生成 `/cmd_vel_auto`；网页键盘产生 `/cmd_vel_manual`；两者经 `cmd_vel_mux_controller` 仲裁后统一输出 `/cmd_vel`。
 
-<img src="docs/images/data-flow.png" width="100%">
+<img src="docs/images/data-flow.jpg" width="100%">
 
 ## 功能模块
 
@@ -65,6 +71,10 @@
 **2. `cmd_vel` 多路仲裁与安全切换**
 
 人工控制与自动控制分别发布到 `/cmd_vel_manual` 和 `/cmd_vel_auto`，由仲裁节点按模式状态机选择输出。人工接管优先，切回人工或触发急停时 `/cmd_vel` 立即归零，避免网页与自动规则同时抢底盘。
+
+<img src="docs/images/control-flow.jpg" width="62%">
+
+*交通标志动作响应与 `cmd_vel` 仲裁流程：低置信度降速、连续帧稳定判定、一次性动作锁存。*
 
 **3. WebRTC 与 rosbridge 双链路分离**
 
@@ -86,7 +96,9 @@
 | 开发机 | Ubuntu 24.04 + RTX 4060 Laptop（训练） |
 | 主要依赖 | Python 3.10、OpenCV、cv_bridge、aiortc、rosbridge、TensorRT |
 
-<img src="docs/images/hardware.png" width="80%">
+<img src="docs/images/hardware.jpg" width="92%">
+
+*车体上下视图：计算板、控制板、Astra 相机、锂电池与麦轮。*
 
 ## 快速开始
 
@@ -121,9 +133,21 @@ ros2 launch vehicle_remote_monitor vehicle_remote_monitor.launch.py \
   start_mock_perception:=true
 ```
 
+## 目标机部署
+
+<img src="docs/images/deploy-flow.jpg" width="100%">
+
+*开发机打包 → 目标机依赖检查、清理旧环境、`colcon build`、预生成 TensorRT engine → 网页端验证。*
+
+部署脚本支持 `quick` / `clean` 两种模式；`clean` 会清理旧 `build/install/log`、systemd 服务、udev 规则与 TensorRT engine 缓存。完整步骤见 [DEPLOY_GUIDE.md](DEPLOY_GUIDE.md)。
+
 ## 数据与模型
 
 数据集为实验室场景采集的交通目标图片，按 15 秒采集时间窗切分，避免相邻帧同时落入训练集和测试集。
+
+<img src="docs/images/pipeline.jpg" width="100%">
+
+*数据闭环：网页端采集 → AnyLabeling 标注 → YOLOv8n 训练评估 → ONNX / TensorRT 部署。*
 
 | 项目 | 数值 |
 |---|---:|
